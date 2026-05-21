@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Victory | PuzzleVerse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .glitch-text {
+            text-shadow: 2px 0 #cf5cff, -2px 0 #4cd6ff;
+            animation: glitch 2s infinite linear alternate-reverse;
+        }
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 #cf5cff, -2px 0 #4cd6ff; }
+            50% { text-shadow: -2px 0 #cf5cff, 2px 0 #4cd6ff; }
+            100% { text-shadow: 2px 0 #cf5cff, -2px 0 #4cd6ff; }
+        }
+        .neon-pulse {
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(76, 214, 255, 0.3); }
+            50% { box-shadow: 0 0 25px rgba(76, 214, 255, 0.6); }
+        }
+        .particle-bg {
+            background-image: radial-gradient(circle, rgba(76, 214, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#520071",
+                        "tertiary": "#ffd59c",
+                        "surface-variant": "#353534",
+                        "on-secondary-container": "#480063",
+                        "on-primary-fixed": "#001f28",
+                        "inverse-primary": "#00677f",
+                        "surface-container": "#201f1f",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#131313",
+                        "tertiary-fixed": "#ffddb1",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary-container": "#00566a",
+                        "on-secondary-fixed": "#320047",
+                        "secondary": "#ecb2ff",
+                        "primary": "#a4e6ff",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary-fixed": "#291800",
+                        "on-surface-variant": "#bbc9cf",
+                        "background": "#131313",
+                        "surface-container-low": "#1c1b1b",
+                        "primary-container": "#00d1ff",
+                        "primary-fixed": "#b7eaff",
+                        "tertiary-container": "#feb127",
+                        "on-secondary-fixed-variant": "#74009f",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e5e2e1",
+                        "surface-container-highest": "#353534",
+                        "secondary-fixed": "#f8d8ff",
+                        "surface-bright": "#3a3939",
+                        "primary-fixed-dim": "#4cd6ff",
+                        "on-surface": "#e5e2e1",
+                        "surface": "#131313",
+                        "on-tertiary-fixed-variant": "#624000",
+                        "on-tertiary": "#442b00",
+                        "outline-variant": "#3c494e",
+                        "on-primary-fixed-variant": "#004e60",
+                        "error-container": "#93000a",
+                        "on-primary": "#003543",
+                        "secondary-fixed-dim": "#ecb2ff",
+                        "outline": "#859399",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-fixed-dim": "#ffba49",
+                        "on-tertiary-container": "#6b4700",
+                        "surface-tint": "#4cd6ff",
+                        "secondary-container": "#cf5cff",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin-desktop": "32px",
+                        "gutter-sm": "12px",
+                        "gutter-lg": "24px",
+                        "container-margin-mobile": "16px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-base": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-base": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-bold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "800"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-base overflow-x-hidden min-h-screen particle-bg">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-container-margin-mobile h-16 bg-white/5 backdrop-blur-xl border-b border-white/15 shadow-[0_0_12px_rgba(76,214,255,0.3)]">
+<div class="font-headline-lg-mobile text-headline-lg-mobile italic font-black text-primary dark:text-primary tracking-tighter">PuzzleVerse</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:bg-white/10 transition-all duration-200 p-2 rounded-full active:scale-95 transition-transform">electric_bolt</button>
+<button class="material-symbols-outlined text-primary hover:bg-white/10 transition-all duration-200 p-2 rounded-full active:scale-95 transition-transform">account_circle</button>
+</div>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full z-40 flex-col bg-background/95 backdrop-blur-2xl border-r border-white/10 shadow-2xl h-full w-72 left-0 pt-20">
+<div class="px-6 mb-8">
+<h1 class="font-headline-lg text-headline-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">PuzzleVerse</h1>
+<p class="text-on-surface-variant font-label-bold text-label-bold">Level 42 Architect</p>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl bg-gradient-to-r from-primary/20 to-secondary/20 border-r-4 border-primary text-primary font-label-bold text-label-bold transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">swords</span> Battle Arena
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-background hover:bg-white/5 font-label-bold text-label-bold transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">psychology</span> AI Generator
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-background hover:bg-white/5 font-label-bold text-label-bold transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">explore</span> Discovery
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-background hover:bg-white/5 font-label-bold text-label-bold transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">military_tech</span> Leaderboards
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:text-on-background hover:bg-white/5 font-label-bold text-label-bold transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined">inventory_2</span> Inventory
+            </a>
+</nav>
+<div class="p-6">
+<button class="w-full py-4 bg-gradient-to-r from-primary to-secondary rounded-xl font-label-bold text-label-bold text-on-secondary shadow-lg active:scale-95 transition-transform">GO PREMIUM</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-72 pt-20 pb-32 px-container-margin-mobile md:px-container-margin-desktop flex flex-col items-center">
+<!-- Victory Header -->
+<section class="text-center mb-12 relative">
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-64 h-64 bg-primary/20 blur-[100px] rounded-full"></div>
+<h1 class="font-display-lg text-display-lg italic font-black text-primary glitch-text uppercase tracking-tighter mb-2">Victory</h1>
+<p class="text-secondary font-label-bold text-label-bold tracking-widest uppercase">Match Won vs Xero_Flux</p>
+</section>
+<!-- Player Profile & Celebration -->
+<section class="relative mb-12 flex flex-col items-center">
+<div class="relative group">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary to-secondary rounded-full animate-spin-slow blur-md opacity-75 group-hover:opacity-100 transition-opacity" style="animation-duration: 8s;"></div>
+<div class="relative w-40 h-40 rounded-full border-4 border-primary p-1 bg-surface-container overflow-hidden">
+<img alt="TheArchitect Avatar" class="w-full h-full object-cover rounded-full" data-alt="A stylized digital avatar of a futuristic architect with glowing cyan visor and sleek tech-wear, set against a deep obsidian background with electric blue geometric patterns. The character has an expression of calm confidence, with high-contrast neon lighting emphasizing sharp facial features and digital fiber-optic elements in their clothing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq86Sygf5rxMiSqW05SfuZQou6OCblWQyhzj6uWZ-VTVKm3zPsnxs9nnKrAJ8cMNzsdK8m8XJNK7esjN6HjV7Xgg6yWs0NZ47K4FPJW3tLjaLNfDC_r4Wao7g0IKBtayjBiRhBHgxBlIx_lOiaZ64MWzyit4y1XeOdkBRAQPz6WtnN2HABOAD15yFT-iNLwU51If6udqOGPuh415Lbfo-bhtsakm07RemjyPN3gR81vHZ3qZD_lKiU9y5ByPPMrOOXU4gw0-UWD6E"/>
+</div>
+<div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-1 rounded-full font-label-bold text-label-bold shadow-[0_0_15px_rgba(164,230,255,0.6)]">
+                    TheArchitect
+                </div>
+</div>
+</section>
+<!-- Bento Stats Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl mb-12">
+<!-- Time Stat -->
+<div class="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-xl">
+<span class="material-symbols-outlined text-primary text-4xl mb-2">timer</span>
+<span class="text-on-surface-variant font-label-bold text-label-bold uppercase">Time</span>
+<span class="text-primary font-headline-lg text-headline-lg">1:42</span>
+</div>
+<!-- Accuracy Stat -->
+<div class="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-xl">
+<span class="material-symbols-outlined text-secondary text-4xl mb-2">target</span>
+<span class="text-on-surface-variant font-label-bold text-label-bold uppercase">Accuracy</span>
+<span class="text-secondary font-headline-lg text-headline-lg">98%</span>
+</div>
+<!-- Hints Stat -->
+<div class="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-xl">
+<span class="material-symbols-outlined text-tertiary text-4xl mb-2">lightbulb</span>
+<span class="text-on-surface-variant font-label-bold text-label-bold uppercase">Hints</span>
+<span class="text-tertiary font-headline-lg text-headline-lg">0</span>
+</div>
+</section>
+<!-- Rewards & Rank Progression -->
+<section class="w-full max-w-4xl bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 mb-12 shadow-2xl relative overflow-hidden">
+<div class="flex flex-col md:flex-row gap-8 items-center justify-between relative z-10">
+<div class="flex-1 w-full">
+<div class="flex justify-between items-end mb-4">
+<div>
+<p class="text-on-surface-variant font-label-bold text-label-bold uppercase mb-1">Rank Progress</p>
+<h3 class="font-title-md text-title-md text-primary">Master Tier</h3>
+</div>
+<p class="text-on-surface-variant font-label-bold text-label-bold">9,450 / 10,000 XP</p>
+</div>
+<!-- Neon Progress Bar -->
+<div class="h-4 bg-surface-container-highest rounded-full overflow-hidden border border-white/10">
+<div class="h-full bg-gradient-to-r from-primary to-secondary relative shadow-[0_0_10px_#4cd6ff]" style="width: 94.5%">
+<div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+</div>
+</div>
+<p class="mt-3 text-secondary font-label-bold text-label-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">trending_up</span> Next Rank: Grandmaster
+                    </p>
+</div>
+<div class="flex flex-col items-center gap-4 md:border-l border-white/10 md:pl-8">
+<div class="text-center">
+<span class="text-on-surface-variant font-label-bold text-label-bold uppercase">Rewards Earned</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-primary font-display-lg text-headline-lg">+500</span>
+<span class="text-primary font-label-bold text-label-bold">XP</span>
+</div>
+</div>
+<div class="bg-secondary-container text-on-secondary px-4 py-2 rounded-xl flex items-center gap-2 neon-pulse">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-label-bold text-label-bold">Neural Speedster</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Opponent Summary -->
+<section class="w-full max-w-4xl mb-12">
+<div class="flex items-center gap-4 bg-surface-container-lowest/50 backdrop-blur-md p-4 rounded-2xl border border-white/5">
+<div class="w-12 h-12 rounded-full border border-white/20 overflow-hidden grayscale opacity-70">
+<img alt="Xero_Flux Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB020DagrSEveV99Y6nBuoC140fM88fvdfpuaRRUginH_fyFNygl1X8vrQYYkAKf546UhCsYwPh4HHmJL15SwqHw2QD2G5v-GAfciVY8nq3crsHTTfI4LtGpAayO-n6f2h8KkjRfn5A0A_IL4MY6CjNPj1YltqrwICc9iyQfxRH0qJCEWC8T5ywUT8tXfpFbL-4VM_M26e_4woGg9aQjVZJSVPvqaklcW6ACyqi4FSsuuC25Nt3P1ewDyiMwwjIDf8DlXGHCjrrg8k"/>
+</div>
+<div class="flex-1">
+<p class="text-on-surface-variant font-label-bold text-label-bold">Defeated Opponent</p>
+<h4 class="text-on-surface font-title-md text-title-md">Xero_Flux</h4>
+</div>
+<div class="flex gap-2">
+<button class="bg-white/5 hover:bg-white/10 px-4 py-2 rounded-lg text-on-surface-variant font-label-bold text-label-bold transition-all active:scale-95">GG</button>
+<button class="bg-white/5 hover:bg-white/10 px-4 py-2 rounded-lg text-on-surface-variant font-label-bold text-label-bold transition-all active:scale-95">REMATCH?</button>
+</div>
+</div>
+</section>
+<!-- Primary Action Cluster -->
+<section class="flex flex-col md:flex-row gap-4 w-full max-w-4xl justify-center">
+<button class="flex-1 bg-gradient-to-r from-primary to-secondary py-5 rounded-2xl font-headline-lg text-title-md text-on-secondary shadow-[0_0_20px_rgba(76,214,255,0.4)] hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span> PLAY AGAIN
+            </button>
+<button class="flex-1 bg-white/5 border border-primary/30 py-5 rounded-2xl font-title-md text-title-md text-primary backdrop-blur-xl hover:bg-white/10 active:scale-95 transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">videocam</span> SAVE REPLAY
+            </button>
+<button class="flex-1 bg-white/5 border border-secondary/30 py-5 rounded-2xl font-title-md text-title-md text-secondary backdrop-blur-xl hover:bg-white/10 active:scale-95 transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">share</span> SHARE TO FEED
+            </button>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-4 bg-surface-container-lowest/80 backdrop-blur-lg border-t border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.5)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-primary relative after:content-[''] after:absolute after:-top-1 after:w-8 after:h-1 after:bg-primary after:shadow-[0_0_8px_#4cd6ff]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sports_esports</span>
+<span class="font-label-bold text-label-bold">Battle</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-white/5 transition-all duration-150 active:scale-90" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-bold text-label-bold">Generate</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-white/5 transition-all duration-150 active:scale-90" href="#">
+<span class="material-symbols-outlined">dynamic_feed</span>
+<span class="font-label-bold text-label-bold">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-white/5 transition-all duration-150 active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-bold text-label-bold">Profile</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for stats appearing
+        document.addEventListener('DOMContentLoaded', () => {
+            const stats = document.querySelectorAll('.grid > div');
+            stats.forEach((stat, index) => {
+                stat.style.opacity = '0';
+                stat.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    stat.style.transition = 'all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                    stat.style.opacity = '1';
+                    stat.style.transform = 'translateY(0)';
+                }, 400 + (index * 150));
+            });
+        });
+    </script>
+</body></html>
